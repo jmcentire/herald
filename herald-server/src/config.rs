@@ -8,6 +8,7 @@ pub struct Config {
     /// If set, POST /register requires this as a Bearer token.
     /// Unset = open registration (hosted service behavior).
     pub register_secret: Option<String>,
+    pub family_join_digest: Option<String>,
     /// Stripe API key for billing. Unset = billing disabled.
     /// Read from STRIPE_API_KEY env var. Never logged or serialized.
     pub stripe_api_key: Option<String>,
@@ -122,11 +123,15 @@ impl Config {
         let base_url = std::env::var("HERALD_BASE_URL")
             .unwrap_or_else(|_| "https://proxy.herald.tools".to_string());
 
+        let family_join_digest = std::env::var("HERALD_FAMILY_JOIN_DIGEST").ok()
+            .filter(|s| s.len() == 64 && s.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f')));
+
         Config {
             redis_url,
             listen_addr,
             service_encryption_key,
             register_secret,
+            family_join_digest,
             stripe_api_key,
             stripe_webhook_secret,
             base_url,

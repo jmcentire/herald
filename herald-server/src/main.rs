@@ -31,7 +31,6 @@ async fn main() {
 
     tracing::info!(
         listen_addr = %config.listen_addr,
-        redis_url = %config.redis_url,
         "starting herald-server"
     );
 
@@ -63,6 +62,7 @@ async fn main() {
 
     // Build the router
     let app = Router::new()
+        .merge(routes::family::router())
         // Account registration (no auth — returns API key)
         .route("/register", post(routes::register::register))
         // Billing and tier management
