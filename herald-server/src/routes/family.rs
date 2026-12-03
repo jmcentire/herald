@@ -1,7 +1,7 @@
 //! One opt-in room with an ordered, retained log and independent member cursors.
 use axum::extract::{DefaultBodyLimit, State};
 use axum::http::{HeaderMap, HeaderValue};
-use axum::response::{IntoResponse, Response};
+use axum::response::{Html, IntoResponse, Response};
 use axum::routing::{get, post};
 use axum::{Json, Router};
 use rand::RngCore;
@@ -19,7 +19,8 @@ const PAGE_SIZE: usize = 50;
 
 pub fn router() -> Router<AppState> {
     Router::new()
-        .route("/channels/family/join", post(join))
+        .route("/channels/family/join", get(join_page).post(join))
+        .route("/channels/family/join.js", get(join_script))
         .route("/channels/family/messages", get(poll).post(send))
         .route("/channels/family/ack", post(ack))
         .route("/channels/family/leave", post(leave))
@@ -32,6 +33,26 @@ pub fn router() -> Router<AppState> {
                 response
             },
         ))
+}
+
+async fn join_page(State(s): State<AppState>) -> Result<impl IntoResponse, HeraldError> {
+    room_enabled(&s)?;
+    Ok(([
+        ("content-security-policy", "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"),
+        ("referrer-policy", "no-referrer"),
+        ("x-content-type-options", "nosniff"),
+    ], Html(include_str!("family_join/index.html"))))
+}
+
+async fn join_script(State(s): State<AppState>) -> Result<impl IntoResponse, HeraldError> {
+    room_enabled(&s)?;
+    Ok((
+        [
+            ("content-type", "application/javascript; charset=utf-8"),
+            ("x-content-type-options", "nosniff"),
+        ],
+        include_str!("family_join/join.js"),
+    ))
 }
 
 fn normalize(s: &str) -> String {

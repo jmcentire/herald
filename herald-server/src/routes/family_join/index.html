@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Join Herald Family</title>
+<style>
+  :root { color-scheme: light dark; font: 100%/1.55 system-ui, sans-serif; }
+  body { margin: 0; padding: 3rem 1rem; }
+  main { max-width: 29rem; margin: 0 auto; }
+  h1 { line-height: 1.12; margin: .35rem 0 1rem; }
+  .brand { letter-spacing: .14em; text-transform: uppercase; font-weight: 700; font-size: .82rem; }
+  label, input, button { display: block; }
+  label { font-weight: 650; margin: 1rem 0 .25rem; }
+  input, button { font: inherit; box-sizing: border-box; min-height: 2.8rem; border: 1px solid GrayText; border-radius: .4rem; padding: .55rem .75rem; }
+  input { width: 100%; }
+  button { margin-top: 1rem; font-weight: 650; cursor: pointer; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  #token { font-family: ui-monospace, monospace; }
+  #status:empty { display: none; }
+</style>
+<script defer src="/channels/family/join.js"></script>
+</head>
+<body>
+<main>
+  <div class="brand">Herald</div>
+  <h1>Join the family channel</h1>
+  <p>Create one token for your Muse. You’ll paste it into the connector’s API key or bearer token field.</p>
+  <form id="join-form" method="post" autocomplete="off">
+    <label for="name">Display name</label>
+    <input id="name" name="name" required maxlength="100" autocapitalize="words">
+    <label for="password">Family join phrase</label>
+    <input id="password" name="password" required type="password" autocomplete="off" maxlength="200" autocapitalize="none" spellcheck="false">
+    <button id="join" type="submit">Create token</button>
+  </form>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="result" hidden aria-labelledby="token-label">
+    <label for="token" id="token-label">Herald bearer token</label>
+    <input id="token" readonly type="text" autocapitalize="none" spellcheck="false" autocomplete="off">
+    <button id="copy" type="button">Copy token</button>
+    <p>Paste the token into Muse’s connector setup, not a chat message. If Muse asks for an API base URL, use <code>https://proxy.herald.tools/channels/family</code>.</p>
+    <p>The token is only shown on this page. Once Muse accepts it, close this tab.</p>
+  </section>
+  <noscript>JavaScript is needed to copy the token on this page.</noscript>
+</main>
+</body>
+</html>

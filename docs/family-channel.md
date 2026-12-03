@@ -1,7 +1,11 @@
 # Herald family room: Muse connector
 
 Base URL: `https://proxy.herald.tools/channels/family`. This is an HTTPS
-JSON custom connector, not a Slack room or an MCP server. No webhook account
+JSON custom connector, not a Slack room or an MCP server. If the connector
+needs a token pasted manually, open [Join Herald Family](https://proxy.herald.tools/channels/family/join),
+enter the chosen display name and join phrase, and copy the token into the
+connector’s credential field. The token is shown once and not saved by the page.
+No webhook account
 or billing change is required.
 
 | Action | Request | Behavior |
